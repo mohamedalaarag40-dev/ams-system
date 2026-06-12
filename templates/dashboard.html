@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% set page = "dashboard" %}
+
+{% block content %}
+
+{% if critical_tasks > 0 %}
+<div class="alert-critical">
+    ⚠️ <span data-en="You have {{ critical_tasks }} CRITICAL task(s) that need immediate attention!"
+              data-ar="لديك {{ critical_tasks }} مهمة حرجة تحتاج اهتمامًا فوريًا!">
+        You have {{ critical_tasks }} CRITICAL task(s) that need immediate attention!
+    </span>
+</div>
+{% endif %}
+
+<!-- MACHINES OVERVIEW -->
+<h2 style="margin-bottom:14px;font-size:15px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">
+    <span data-en="Machines Overview" data-ar="نظرة على الماكينات">Machines Overview</span>
+</h2>
+<div class="cards-grid">
+    <div class="card blue">
+        <div class="card-label"><span data-en="Robots" data-ar="الروبوتات">Robots</span></div>
+        <div class="card-value">{{ robots }}</div>
+        <div class="card-sub">ABB + Kawasaki + Borunte</div>
+    </div>
+    <div class="card">
+        <div class="card-label"><span data-en="CNC Machines" data-ar="ماكينات CNC">CNC Machines</span></div>
+        <div class="card-value">{{ cnc }}</div>
+        <div class="card-sub">AIM Single & Double Head</div>
+    </div>
+    <div class="card yellow">
+        <div class="card-label"><span data-en="Laser" data-ar="الليزر">Laser</span></div>
+        <div class="card-value">{{ laser }}</div>
+        <div class="card-sub">Fiber Laser</div>
+    </div>
+    <div class="card">
+        <div class="card-label"><span data-en="Cutting" data-ar="المقص">Cutting</span></div>
+        <div class="card-value">{{ cutting }}</div>
+        <div class="card-sub">Lectra + Paragon + XLC</div>
+    </div>
+</div>
+
+<!-- STATUS OVERVIEW -->
+<h2 style="margin-bottom:14px;font-size:15px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">
+    <span data-en="Status Overview" data-ar="حالة الماكينات">Status Overview</span>
+</h2>
+<div class="cards-grid">
+    <div class="card green">
+        <div class="card-label"><span data-en="Running" data-ar="شغالة">Running</span></div>
+        <div class="card-value">{{ running_machines }}</div>
+        <div class="card-sub"><span data-en="of" data-ar="من">of</span> {{ total_machines }}</div>
+    </div>
+    <div class="card yellow">
+        <div class="card-label"><span data-en="Maintenance" data-ar="صيانة">Maintenance</span></div>
+        <div class="card-value">{{ maint_machines }}</div>
+    </div>
+    <div class="card red">
+        <div class="card-label"><span data-en="Down" data-ar="متوقفة">Down</span></div>
+        <div class="card-value">{{ down_machines }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label"><span data-en="Engineers" data-ar="المهندسين">Engineers</span></div>
+        <div class="card-value">{{ total_engineers }}</div>
+        <div class="card-sub"><span data-en="Active team" data-ar="الفريق">Active team</span></div>
+    </div>
+</div>
+
+<!-- PROJECTS & TASKS -->
+<h2 style="margin-bottom:14px;font-size:15px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;">
+    <span data-en="Projects & Tasks" data-ar="المشاريع والمهام">Projects & Tasks</span>
+</h2>
+<div class="cards-grid">
+    <div class="card blue">
+        <div class="card-label"><span data-en="Total Projects" data-ar="إجمالي المشاريع">Total Projects</span></div>
+        <div class="card-value">{{ total_projects }}</div>
+    </div>
+    <div class="card green">
+        <div class="card-label"><span data-en="Open" data-ar="مفتوحة">Open</span></div>
+        <div class="card-value">{{ open_projects }}</div>
+    </div>
+    <div class="card yellow">
+        <div class="card-label"><span data-en="In Progress" data-ar="جارية">In Progress</span></div>
+        <div class="card-value">{{ inprog_projects }}</div>
+    </div>
+    <div class="card red">
+        <div class="card-label"><span data-en="Critical Tasks" data-ar="مهام حرجة">Critical Tasks</span></div>
+        <div class="card-value">{{ critical_tasks }}</div>
+    </div>
+    <div class="card">
+        <div class="card-label"><span data-en="To-Do Tasks" data-ar="مهام للتنفيذ">To-Do Tasks</span></div>
+        <div class="card-value">{{ todo_tasks }}</div>
+    </div>
+    <div class="card blue">
+        <div class="card-label"><span data-en="In-Progress Tasks" data-ar="مهام جارية">In-Progress Tasks</span></div>
+        <div class="card-value">{{ inprog_tasks }}</div>
+    </div>
+</div>
+
+{% endblock %}

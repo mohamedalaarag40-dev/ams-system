@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set page = "projects" %}
+
+{% block content %}
+
+<!-- ADD PROJECT FORM -->
+<div class="table-wrap" style="margin-bottom:24px;">
+    <div class="table-head">
+        <h2><span data-en="Add New Project" data-ar="إضافة مشروع">Add New Project</span></h2>
+    </div>
+    <form class="form-row" method="post" action="/projects">
+        <div class="form-group">
+            <label data-en="Project Name" data-ar="اسم المشروع">Project Name</label>
+            <input name="name" required placeholder="e.g. AGV Warehouse"/>
+        </div>
+        <div class="form-group">
+            <label data-en="Description" data-ar="الوصف">Description</label>
+            <input name="description" placeholder="Brief description"/>
+        </div>
+        <div class="form-group">
+            <label data-en="Start Date" data-ar="بداية">Start Date</label>
+            <input name="start_date" type="date"/>
+        </div>
+        <div class="form-group">
+            <label data-en="Target Date" data-ar="نهاية">Target Date</label>
+            <input name="target_date" type="date"/>
+        </div>
+        <div class="form-group">
+            <label data-en="Status" data-ar="الحالة">Status</label>
+            <select name="status">
+                <option value="OPEN">OPEN</option>
+                <option value="IN_PROGRESS">IN PROGRESS</option>
+                <option value="DONE">DONE</option>
+                <option value="ON_HOLD">ON HOLD</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <span data-en="+ Add" data-ar="+ إضافة">+ Add</span>
+        </button>
+    </form>
+</div>
+
+<!-- PROJECTS TABLE -->
+<div class="table-wrap">
+    <div class="table-head">
+        <h2><span data-en="All Projects" data-ar="جميع المشاريع">All Projects</span></h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th><span data-en="Name" data-ar="الاسم">Name</span></th>
+                <th><span data-en="Description" data-ar="الوصف">Description</span></th>
+                <th><span data-en="Start" data-ar="البداية">Start</span></th>
+                <th><span data-en="Target" data-ar="النهاية">Target</span></th>
+                <th><span data-en="Status" data-ar="الحالة">Status</span></th>
+                <th><span data-en="Actions" data-ar="إجراءات">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in projects %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td><strong>{{ p.name }}</strong></td>
+            <td>{{ p.description }}</td>
+            <td>{{ p.start_date }}</td>
+            <td>{{ p.target_date }}</td>
+            <td>
+                <form class="status-form" method="post" action="/projects/{{ p.id }}/status">
+                    <select class="status-select" name="status" onchange="this.form.submit()">
+                        <option value="OPEN"        {% if p.status=="OPEN" %}selected{% endif %}>📋 Open</option>
+                        <option value="IN_PROGRESS" {% if p.status=="IN_PROGRESS" %}selected{% endif %}>🔄 In Progress</option>
+                        <option value="DONE"        {% if p.status=="DONE" %}selected{% endif %}>✅ Done</option>
+                        <option value="ON_HOLD"     {% if p.status=="ON_HOLD" %}selected{% endif %}>⏸ On Hold</option>
+                    </select>
+                </form>
+            </td>
+            <td>
+                <form method="post" action="/projects/{{ p.id }}/delete" onsubmit="return confirm('Delete this project?')">
+                    <button class="btn btn-danger">🗑</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

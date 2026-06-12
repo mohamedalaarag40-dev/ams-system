@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% set page = "tasks" %}
+
+{% block content %}
+
+<!-- ADD TASK FORM -->
+<div class="table-wrap" style="margin-bottom:24px;">
+    <div class="table-head">
+        <h2><span data-en="Add New Task" data-ar="إضافة مهمة">Add New Task</span></h2>
+    </div>
+    <form class="form-row" method="post" action="/tasks">
+        <div class="form-group">
+            <label data-en="Title" data-ar="العنوان">Title</label>
+            <input name="title" required placeholder="Task title"/>
+        </div>
+        <div class="form-group">
+            <label data-en="Description" data-ar="الوصف">Description</label>
+            <input name="description" placeholder="Details..."/>
+        </div>
+        <div class="form-group">
+            <label data-en="Priority" data-ar="الأولوية">Priority</label>
+            <select name="priority">
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM" selected>MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+                <option value="CRITICAL">CRITICAL</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-en="Machine" data-ar="الماكينة">Machine</label>
+            <select name="machine_id">
+                <option value="">— None —</option>
+                {% for m in machines %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-en="Engineer" data-ar="المهندس">Engineer</label>
+            <select name="engineer_id">
+                <option value="">— None —</option>
+                {% for e in engineers %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-en="Project" data-ar="المشروع">Project</label>
+            <select name="project_id">
+                <option value="">— None —</option>
+                {% for p in projects %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label data-en="Due Date" data-ar="الموعد">Due Date</label>
+            <input name="due_date" type="date"/>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <span data-en="+ Add" data-ar="+ إضافة">+ Add</span>
+        </button>
+    </form>
+</div>
+
+<!-- TASKS TABLE -->
+<div class="table-wrap">
+    <div class="table-head">
+        <h2><span data-en="All Tasks" data-ar="جميع المهام">All Tasks</span></h2>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th><span data-en="Title" data-ar="العنوان">Title</span></th>
+                <th><span data-en="Priority" data-ar="الأولوية">Priority</span></th>
+                <th><span data-en="Machine" data-ar="الماكينة">Machine</span></th>
+                <th><span data-en="Engineer" data-ar="المهندس">Engineer</span></th>
+                <th><span data-en="Project" data-ar="المشروع">Project</span></th>
+                <th><span data-en="Due" data-ar="الموعد">Due</span></th>
+                <th><span data-en="Status" data-ar="الحالة">Status</span></th>
+                <th><span data-en="Actions" data-ar="إجراءات">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t.id }}</td>
+            <td>
+                <strong>{{ t.title }}</strong>
+                {% if t.description %}<br/><small style="color:var(--muted)">{{ t.description }}</small>{% endif %}
+            </td>
+            <td>
+                {% if t.priority == "CRITICAL" %}<span class="badge badge-red">🔴 CRITICAL</span>
+                {% elif t.priority == "HIGH" %}<span class="badge badge-yellow">🟠 HIGH</span>
+                {% elif t.priority == "MEDIUM" %}<span class="badge badge-blue">🔵 MEDIUM</span>
+                {% else %}<span class="badge badge-gray">⚪ LOW</span>{% endif %}
+            </td>
+            <td>{{ machine_map.get(t.machine_id, "—") }}</td>
+            <td>{{ engineer_map.get(t.engineer_id, "—") }}</td>
+            <td>{{ project_map.get(t.project_id, "—") }}</td>
+            <td>{{ t.due_date or "—" }}</td>
+            <td>
+                <form class="status-form" method="post" action="/tasks/{{ t.id }}/status">
+                    <select class="status-select" name="status" onchange="this.form.submit()">
+                        <option value="TODO"        {% if t.status=="TODO" %}selected{% endif %}>📋 To-Do</option>
+                        <option value="IN_PROGRESS" {% if t.status=="IN_PROGRESS" %}selected{% endif %}>🔄 In Progress</option>
+                        <option value="DONE"        {% if t.status=="DONE" %}selected{% endif %}>✅ Done</option>
+                    </select>
+                </form>
+            </td>
+            <td>
+                <form method="post" action="/tasks/{{ t.id }}/delete" onsubmit="return confirm('Delete this task?')">
+                    <button class="btn btn-danger">🗑</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

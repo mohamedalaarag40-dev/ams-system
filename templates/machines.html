@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set page = "machines" %}
+
+{% block content %}
+
+<div class="table-wrap">
+    <div class="table-head">
+        <h2><span data-en="Machines" data-ar="الماكينات">Machines</span></h2>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th><span data-en="ID" data-ar="م">ID</span></th>
+                <th><span data-en="Name" data-ar="الاسم">Name</span></th>
+                <th><span data-en="Code" data-ar="الكود">Code</span></th>
+                <th><span data-en="Category" data-ar="النوع">Category</span></th>
+                <th><span data-en="Status" data-ar="الحالة">Status</span></th>
+                <th><span data-en="Actions" data-ar="إجراءات">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for m in machines %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td><strong>{{ m.name }}</strong></td>
+            <td><code>{{ m.code }}</code></td>
+            <td>
+                {% if m.category == "ROBOT" %}<span class="badge badge-blue">🤖 ROBOT</span>
+                {% elif m.category == "CNC" %}<span class="badge badge-gray">⚙️ CNC</span>
+                {% elif m.category == "LASER" %}<span class="badge badge-yellow">🔆 LASER</span>
+                {% elif m.category == "CUTTING" %}<span class="badge badge-green">✂️ CUTTING</span>
+                {% else %}<span class="badge badge-gray">{{ m.category }}</span>{% endif %}
+            </td>
+            <td>
+                <form class="status-form" method="post" action="/machines/{{ m.id }}/status">
+                    <select class="status-select" name="status" onchange="this.form.submit()">
+                        <option value="RUNNING"     {% if m.status=="RUNNING" %}selected{% endif %}>🟢 Running</option>
+                        <option value="IDLE"        {% if m.status=="IDLE" %}selected{% endif %}>🟡 Idle</option>
+                        <option value="MAINTENANCE" {% if m.status=="MAINTENANCE" %}selected{% endif %}>🔧 Maintenance</option>
+                        <option value="DOWN"        {% if m.status=="DOWN" %}selected{% endif %}>🔴 Down</option>
+                    </select>
+                </form>
+            </td>
+            <td>
+                <form method="post" action="/machines/{{ m.id }}/delete" onsubmit="return confirm('Delete this machine?')">
+                    <button class="btn btn-danger">🗑</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
